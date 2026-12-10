@@ -13,7 +13,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ size = 44, variant = 'mark
 
   return (
     <img
-      src={isWordmark ? '/rakthasethu-logo.png' : '/rakthasethu-mark.png'}
+      src={`${import.meta.env.BASE_URL}${isWordmark ? 'rakthasethu-logo.png' : 'rakthasethu-mark.png'}`}
       alt={isWordmark ? 'Rakthasethu — The Blood Bridge' : 'Rakthasethu'}
       width={size}
       height={height}
