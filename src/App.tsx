@@ -77,7 +77,7 @@ export function App() {
     <ThemeProvider>
       <AuthProvider>
         <MotionConfig reducedMotion="user">
-          <BrowserRouter>
+          <BrowserRouter basename={import.meta.env.BASE_URL}>
             <AppLayout />
           </BrowserRouter>
         </MotionConfig>

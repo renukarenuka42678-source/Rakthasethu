@@ -8,6 +8,12 @@
       name="description"
       content="RakthaSetu · The blood bridge. Every drop is a bridge to someone’s tomorrow."
     />
+    <script>
+      const redirectPath = new URLSearchParams(window.location.search).get('p');
+      if (redirectPath?.startsWith('/Rakthasethu/')) {
+        window.history.replaceState(null, '', redirectPath);
+      }
+    </script>
     <link rel="icon" type="image/png" href="/rakthasethu-mark.png" />
   </head>
   <body>
