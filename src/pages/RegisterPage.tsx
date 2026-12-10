@@ -33,6 +33,7 @@ const INITIAL_DRAFT: RegistrationDraft = {
   noTemporaryDeferrals: true,
   noPermanentDeferrals: true,
   email: '',
+  phoneNumber: '',
   passcode: '',
 };
 
@@ -68,6 +69,7 @@ export const RegisterPage: React.FC = () => {
       noTemporaryDeferrals: true,
       noPermanentDeferrals: true,
       email: 'priya.demo@rakthasethu.example',
+      phoneNumber: '9876543210',
       passcode: 'demo2026',
     });
     setSubmittedAttempt(false);
@@ -89,6 +91,7 @@ export const RegisterPage: React.FC = () => {
       noTemporaryDeferrals: true,
       noPermanentDeferrals: true,
       email: '',
+      phoneNumber: '',
       passcode: '',
     });
     setSubmittedAttempt(true);
@@ -360,6 +363,25 @@ export const RegisterPage: React.FC = () => {
                   placeholder="name@example.com"
                   className="rs-input"
                 />
+              </div>
+
+              {/* Phone Number */}
+              <div>
+                <label htmlFor="reg-phone-number" className="block text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: tokens.textPrimary }}>
+                  PHONE NUMBER : *
+                </label>
+                <input
+                  id="reg-phone-number"
+                  type="tel"
+                  autoComplete="tel"
+                  inputMode="tel"
+                  required
+                  value={draft.phoneNumber}
+                  onChange={(e) => updateField('phoneNumber', e.target.value)}
+                  placeholder="e.g. +91 98765 43210"
+                  className="rs-input"
+                />
+                {renderFieldFault('phoneNumber')}
               </div>
             </div>
 

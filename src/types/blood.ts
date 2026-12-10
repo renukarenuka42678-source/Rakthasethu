@@ -27,6 +27,7 @@ export interface DonorProfile {
   lastDonated: LastDonatedChoice;
   donatedWithinCooldown?: boolean;
   email: string;
+  phoneNumber?: string;
   isDemoAccount?: boolean;
   createdAt: string;
   pledgedRequestIds: string[];
@@ -82,5 +83,6 @@ export interface RegistrationDraft {
   noTemporaryDeferrals: boolean;
   noPermanentDeferrals: boolean;
   email: string;
+  phoneNumber: string;
   passcode: string;
 }

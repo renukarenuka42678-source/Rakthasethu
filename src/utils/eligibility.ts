@@ -34,6 +34,16 @@ export function evaluateRegistration(draft: RegistrationDraft): EligibilityEvalu
     });
   }
 
+  const phoneDigits = draft.phoneNumber.replace(/\D/g, '');
+  if (phoneDigits.length < 7 || phoneDigits.length > 15) {
+    faults.push({
+      category: 'required',
+      field: 'phoneNumber',
+      title: 'Phone Number Requirement',
+      message: 'Please enter a valid phone number with 7 to 15 digits.',
+    });
+  }
+
   if (!draft.gender) {
     faults.push({
       category: 'required',

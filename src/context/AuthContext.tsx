@@ -99,6 +99,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       lastDonated: draft.lastDonated || 'NO',
       donatedWithinCooldown: draft.donatedWithinCooldown,
       email: draft.email.trim() || fallbackEmail,
+      phoneNumber: draft.phoneNumber.trim(),
       isDemoAccount: true,
       createdAt: new Date().toISOString(),
       pledgedRequestIds: [],
@@ -111,14 +112,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const loginDemoDonor = (identifier: string) => {
     const q = identifier.trim().toLowerCase();
+    const phoneDigits = q.replace(/\D/g, '');
+    const isPhoneNumber = /^[+\d\s().-]+$/.test(q) && phoneDigits.length > 0;
     if (!q) {
-      return { ok: false, error: 'Please enter a demo donor name, email, or Demo ID.' };
+      return { ok: false, error: 'Please enter your phone number, demo donor name, email, or Demo ID.' };
     }
     const found = registeredDemoAccounts.find(
       (acc) =>
         acc.email.toLowerCase() === q ||
         acc.name.toLowerCase().includes(q) ||
-        acc.id.toLowerCase() === q
+        acc.id.toLowerCase() === q ||
+        (isPhoneNumber && acc.phoneNumber?.replace(/\D/g, '') === phoneDigits)
     );
     if (!found) {
       return {

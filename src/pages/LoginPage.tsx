@@ -22,7 +22,7 @@ export const LoginPage: React.FC = () => {
     setErrorMsg(null);
 
     if (!identifier.trim()) {
-      setErrorMsg('Please enter your registered demo name, email, or Demo Donor ID.');
+      setErrorMsg('Please enter your registered phone number, demo name, email, or Demo Donor ID.');
       return;
     }
 
@@ -94,14 +94,14 @@ export const LoginPage: React.FC = () => {
                 className="block text-xs font-bold uppercase tracking-wider mb-1.5"
                 style={{ color: tokens.textPrimary }}
               >
-                Demo Name, Email, or Donor ID *
+                Phone Number, Demo Name, Email, or Donor ID *
               </label>
               <input
                 id="login-identifier"
                 type="text"
                 value={identifier}
                 onChange={(e) => setIdentifier(e.target.value)}
-                placeholder="e.g. aarav.demo@rakthasethu.example or DEMO-RS-101"
+                placeholder="Enter your phone number, email, name, or donor ID"
                 className="rs-input"
               />
             </div>
