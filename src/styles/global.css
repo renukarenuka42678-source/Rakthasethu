@@ -1,0 +1,438 @@
+@import "tailwindcss";
+
+:root {
+  --bg-base: #2B010B;
+  --text-primary: #FFE7EA;
+  --text-secondary: #F8C5CC;
+  --text-muted: #D699A3;
+  --surface-card: rgba(68, 4, 20, 0.72);
+  --surface-elevated: rgba(84, 0, 18, 0.88);
+  --surface-nav: rgba(43, 1, 11, 0.82);
+  --border-subtle: rgba(255, 107, 122, 0.22);
+  --border-strong: rgba(255, 107, 122, 0.48);
+  --input-bg: rgba(34, 1, 10, 0.86);
+  --input-text: #FFE7EA;
+  --input-placeholder: rgba(255, 231, 234, 0.48);
+  --glow-primary: rgba(212, 25, 60, 0.34);
+  --glow-secondary: rgba(143, 0, 26, 0.28);
+  --glow-tertiary: rgba(56, 232, 216, 0.14);
+  --accent-blood: #D4193C;
+  --accent-coral: #FF6B7A;
+  --accent-blush: #FFE7EA;
+  --accent-aqua: #38E8D8;
+  --accent-violet: #C084FC;
+
+  --pointer-x: 50vw;
+  --pointer-y: 35vh;
+  --pointer-nx: 0;
+  --pointer-ny: 0;
+  color-scheme: dark;
+}
+
+:root[data-theme-mode="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme-mode="dark"] {
+  color-scheme: dark;
+}
+
+select option {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: clip;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'Times New Roman', Times, serif;
+  transition: background-color 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 350ms ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.font-serif-editorial {
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.font-mono-tech {
+  font-family: 'Times New Roman', Times, serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Custom interactive surfaces */
+.rs-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition: background-color 450ms ease, border-color 300ms ease, transform 300ms ease, box-shadow 300ms ease;
+}
+
+.rs-card-elevated {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  transition:
+    background-color 450ms ease,
+    border-color 300ms ease,
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 300ms ease;
+}
+
+.rs-input {
+  width: 100%;
+  background: var(--input-bg);
+  color: var(--input-text);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.85rem;
+  padding: 0.78rem 1rem;
+  font-size: 0.96rem;
+  transition: border-color 220ms ease, box-shadow 220ms ease, background-color 350ms ease;
+}
+
+.rs-input::placeholder {
+  color: var(--input-placeholder);
+}
+
+.rs-input:focus {
+  outline: none;
+  border-color: var(--accent-coral);
+  box-shadow: 0 0 0 3px rgba(255, 107, 122, 0.25);
+}
+
+/* ==========================================================================
+   Universal Cursor-Tracking Hover Animations for ALL Buttons & Action Links
+   ========================================================================== */
+button:not(:disabled),
+a.rs-btn-primary,
+a.rs-btn-secondary,
+header nav a,
+.rs-btn-hover {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  --btn-mx: 50%;
+  --btn-my: 50%;
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms ease,
+    border-color 240ms ease,
+    background-color 240ms ease,
+    filter 240ms ease;
+}
+
+/* Soft palette-aware spotlight on interactive controls */
+button:not(:disabled)::before,
+a.rs-btn-primary::before,
+a.rs-btn-secondary::before,
+header nav a::before,
+.rs-btn-hover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    140px circle at var(--btn-mx) var(--btn-my),
+    color-mix(in srgb, var(--accent-blush) 28%, transparent) 0%,
+    color-mix(in srgb, var(--accent-coral) 18%, transparent) 44%,
+    color-mix(in srgb, var(--accent-aqua) 10%, transparent) 68%,
+    transparent 100%
+  );
+  transition: opacity 220ms ease;
+}
+
+/* Diagonal luminous sheen sweep on hover */
+button:not(:disabled)::after,
+a.rs-btn-primary::after,
+a.rs-btn-secondary::after,
+.rs-btn-hover::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -120%;
+  width: 65%;
+  height: 200%;
+  z-index: -1;
+  pointer-events: none;
+  transform: skewX(-24deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--accent-blush) 24%, transparent),
+    color-mix(in srgb, var(--accent-aqua) 18%, transparent),
+    transparent
+  );
+  transition: left 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button:not(:disabled):hover::before,
+a.rs-btn-primary:hover::before,
+a.rs-btn-secondary:hover::before,
+header nav a:hover::before,
+.rs-btn-hover:hover::before {
+  opacity: 1;
+}
+
+button:not(:disabled):hover::after,
+a.rs-btn-primary:hover::after,
+a.rs-btn-secondary:hover::after,
+.rs-btn-hover:hover::after {
+  left: 145%;
+}
+
+button:not(:disabled):hover,
+header nav a:hover,
+.rs-btn-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px -10px color-mix(in srgb, var(--accent-coral) 52%, transparent);
+}
+
+button:not(:disabled):active,
+a.rs-btn-primary:active,
+a.rs-btn-secondary:active,
+header nav a:active,
+.rs-btn-hover:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.rs-btn-primary {
+  background: linear-gradient(135deg, var(--accent-blood) 0%, var(--bg-base) 58%, var(--accent-coral) 125%);
+  color: var(--text-primary);
+  border: 1px solid color-mix(in srgb, var(--accent-blush) 44%, transparent);
+  box-shadow: 0 12px 32px -10px color-mix(in srgb, var(--accent-blood) 65%, transparent);
+}
+
+.rs-btn-primary:hover:not(:disabled) {
+  transform: translateY(-2.5px) scale(1.015);
+  box-shadow:
+    0 18px 40px -8px color-mix(in srgb, var(--accent-coral) 65%, transparent),
+    0 0 22px -2px color-mix(in srgb, var(--accent-aqua) 32%, transparent);
+  filter: brightness(1.07);
+}
+
+.rs-btn-secondary {
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+}
+
+.rs-btn-secondary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--accent-coral);
+  box-shadow: 0 12px 28px -10px color-mix(in srgb, var(--accent-blood) 48%, transparent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rs-card:hover,
+  .rs-card-elevated:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-strong);
+    box-shadow: 0 16px 36px -24px color-mix(in srgb, var(--accent-coral) 55%, transparent);
+  }
+}
+
+.theme-preset {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Visible keyboard focus ring */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent-aqua);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Animated Biological Background Layers
+   ========================================================================== */
+@keyframes driftOrbOne {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(7vw, -5vh, 0) scale(1.1);
+  }
+  66% {
+    transform: translate3d(-5vw, 6vh, 0) scale(0.94);
+  }
+}
+
+@keyframes driftOrbTwo {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-8vw, 7vh, 0) scale(1.14);
+  }
+}
+
+@keyframes auroraSweep {
+  0%, 100% {
+    transform: translate3d(-4%, -2%, 0) rotate(0deg) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) rotate(8deg) scale(1.08);
+    opacity: 0.72;
+  }
+}
+
+@keyframes waveScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes spinOrbitalSlow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulseSignal {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes dnaFloatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.orb-drift-one {
+  animation: driftOrbOne 20s ease-in-out infinite;
+}
+
+.orb-drift-two {
+  animation: driftOrbTwo 26s ease-in-out infinite;
+}
+
+.bg-aurora-sweep {
+  animation: auroraSweep 18s ease-in-out infinite;
+}
+
+.bg-wave-scroll {
+  animation: waveScroll 24s linear infinite;
+}
+
+.cursor-orbital-spin {
+  animation: spinOrbitalSlow 4.5s linear infinite;
+}
+
+.dna-float-slow {
+  animation: dnaFloatSlow 7s ease-in-out infinite;
+}
+
+.pulse-signal {
+  animation: pulseSignal 3.4s ease-in-out infinite;
+}
+
+/* Custom cursor hidden on touch devices or reduced motion */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button,
+  body.custom-cursor-active select,
+  body.custom-cursor-active [role="button"] {
+    cursor: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  button:not(:disabled)::after,
+  a.rs-btn-primary::after,
+  a.rs-btn-secondary::after,
+  .rs-btn-hover::after {
+    display: none;
+  }
+  .orb-drift-one,
+  .orb-drift-two,
+  .bg-aurora-sweep,
+  .bg-wave-scroll,
+  .cursor-orbital-spin,
+  .dna-float-slow,
+  .pulse-signal {
+    animation: none !important;
+  }
+  button:not(:disabled),
+  a.rs-btn-primary,
+  a.rs-btn-secondary,
+  header nav a,
+  .rs-btn-hover,
+  .rs-card,
+  .rs-card-elevated {
+    transition-duration: 0.01ms !important;
+  }
+  .rs-card:hover,
+  .rs-card-elevated:hover,
+  button:not(:disabled):hover,
+  header nav a:hover,
+  .rs-btn-hover:hover {
+    transform: none;
+  }
+}
+
+/* Subtle scrollbar styling */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(20, 2, 7, 0.35);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 25, 60, 0.55);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 107, 122, 0.8);
+}
