@@ -1,9 +1,4 @@
 User-agent: *
 Allow: /
 
-Disallow: /Rakthasethu/register
-Disallow: /Rakthasethu/login
-Disallow: /Rakthasethu/dashboard
-Disallow: /Rakthasethu/requests
-
 Sitemap: https://renukarenuka42678-source.github.io/Rakthasethu/sitemap.xml
